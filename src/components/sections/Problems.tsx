@@ -9,12 +9,12 @@ const problems = [
   {
     icon: <Clock size={22} color="#64748B" />,
     title: 'Reporting eats your best days',
-    body: 'Hours pulling data from four platforms into slides that took longer to build than to read.',
+    body: 'Hours compiling data from multiple tools into reports that took longer to build than anyone had time to read.',
   },
   {
     icon: <MessageCircle size={22} color="#64748B" />,
     title: 'Approvals lost in WhatsApp threads',
-    body: 'Feedback arrives as voice notes. Versions multiply. Content goes live with errors.',
+    body: 'Feedback arrives scattered across threads. Versions multiply. Things move forward before they\'re ready.',
   },
   {
     icon: <UserPlus size={22} color="#64748B" />,

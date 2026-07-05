@@ -1,40 +1,67 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import Badge from '@/components/ui/Badge'
+import { ArrowRight, Clock } from 'lucide-react'
 import FadeUp from '@/components/animations/FadeUp'
-import CountUp from '@/components/animations/CountUp'
+import Badge from '@/components/ui/Badge'
 
-const proofStats = [
-  { value: 0, suffix: ' hrs', label: 'Manual lead\nresearch per week' },
-  { value: 20, suffix: ' min', label: 'To qualify\nand route a lead' },
-  { value: 3, suffix: 'x', label: 'More replies\nthan before' },
-]
+/**
+ * FeaturedProjects — replaces Proof.tsx
+ *
+ * Per Ch.9: The portfolio is not a gallery. It is AapoApp's proof system.
+ * Per Ch.1 & Ch.9: Never fabricate metrics or testimonials.
+ * Projects will be populated in src/lib/data/portfolio.ts as they complete.
+ */
 
-const toolTags = ['n8n', 'Clay', 'Apollo', 'HubSpot', 'OpenAI']
+const tagStyle: React.CSSProperties = {
+  border: '1px solid rgba(255,255,255,0.08)',
+  fontSize: 12,
+  color: '#64748B',
+  padding: '4px 12px',
+  borderRadius: 100,
+  display: 'inline-block',
+}
 
-export default function Proof() {
+export default function FeaturedProjects() {
   return (
-    <section id="results" style={{ padding: '140px 24px' }}>
+    <section id="results" style={{ padding: '120px 24px' }}>
       <div className="max-w-[1280px] mx-auto">
         <FadeUp>
-          <Badge>Track Record</Badge>
+          <Badge>Selected Work</Badge>
         </FadeUp>
 
         <FadeUp delay={0.1}>
-          <h2 style={{ fontSize: 'clamp(28px, 4vw, 48px)', fontWeight: 600, color: '#F8FAFC', letterSpacing: '-0.025em', lineHeight: 1.15, marginTop: 20, maxWidth: 600 }}>
-            Built and running
-            <br />before AapoApp existed.
+          <h2
+            style={{
+              fontSize: 'clamp(28px, 4vw, 48px)',
+              fontWeight: 600,
+              color: '#F8FAFC',
+              letterSpacing: '-0.025em',
+              lineHeight: 1.15,
+              marginTop: 20,
+              maxWidth: 600,
+            }}
+          >
+            Projects we&rsquo;ve built for real businesses
           </h2>
         </FadeUp>
 
         <FadeUp delay={0.2}>
-          <p style={{ fontSize: 18, color: '#CBD5E1', lineHeight: 1.75, marginTop: 16, maxWidth: 520 }}>
-            Before starting AapoApp, we built AI systems in-house at a US-based outbound agency. Here&apos;s one that runs today.
+          <p
+            style={{
+              fontSize: 18,
+              color: '#CBD5E1',
+              lineHeight: 1.75,
+              marginTop: 16,
+              maxWidth: 520,
+            }}
+          >
+            Every project comes with a complete case study — the business context,
+            the thinking behind our decisions, and the outcome delivered.
           </p>
         </FadeUp>
 
-        {/* Large proof card */}
+        {/* Portfolio coming soon state — honest and professional */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -42,83 +69,114 @@ export default function Proof() {
           transition={{ duration: 0.6, delay: 0.15, ease: [0.25, 0.1, 0.25, 1] }}
           style={{
             background: '#1E293B',
-            border: '1px solid rgba(37,99,235,0.25)',
+            border: '1px solid rgba(255,255,255,0.08)',
             borderRadius: 20,
             padding: 48,
             marginTop: 48,
-            boxShadow: '0 0 60px rgba(37,99,235,0.07)',
           }}
         >
-          {/* 3 stats row */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 32 }}>
-            {proofStats.map((s, i) => (
-              <div key={i}>
-                <div style={{ fontSize: 44, fontWeight: 600, color: '#7EF0A2', lineHeight: 1 }}>
-                  {s.value === 0 ? (
-                    <span>0 hrs</span>
-                  ) : (
-                    <CountUp to={s.value} suffix={s.suffix} duration={1.2} />
-                  )}
-                </div>
-                <p style={{ fontSize: 13, color: '#CBD5E1', marginTop: 8, lineHeight: 1.5, whiteSpace: 'pre-line' }}>
-                  {s.label}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          {/* Divider */}
-          <div style={{ borderTop: '1px solid rgba(255,255,255,0.07)', margin: '32px 0' }} />
-
-          {/* Bottom: case study */}
-          <div>
-            {/* Type badge */}
-            <span style={{
-              background: 'rgba(37,99,235,0.15)',
-              border: '1px solid rgba(37,99,235,0.30)',
-              color: '#93C5FD',
-              fontSize: 12,
-              fontWeight: 500,
-              padding: '4px 10px',
-              borderRadius: 100,
-              display: 'inline-block',
-              marginBottom: 14,
-            }}>
-              AI Lead Machine
-            </span>
-
-            <h3 style={{ fontSize: 20, fontWeight: 600, color: '#F8FAFC', marginBottom: 10 }}>
-              AI Lead Machine — Outbound Agency
-            </h3>
-
-            <p style={{ fontSize: 15, color: '#CBD5E1', lineHeight: 1.7, maxWidth: 640 }}>
-              Pulls leads from multiple sources, enriches with company data, scores by fit, assigns to the right rep, and sends a personalised first email — without a human touching it.
-            </p>
-
-            {/* Tool tags */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 20 }}>
-              {toolTags.map((tag) => (
-                <span
-                  key={tag}
-                  style={{
-                    border: '1px solid rgba(255,255,255,0.08)',
-                    fontSize: 12,
-                    color: '#64748B',
-                    padding: '4px 12px',
-                    borderRadius: 100,
-                  }}
-                >
-                  {tag}
-                </span>
-              ))}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'flex-start',
+              gap: 20,
+              marginBottom: 24,
+            }}
+          >
+            <div
+              style={{
+                width: 48,
+                height: 48,
+                borderRadius: 12,
+                background: 'rgba(37,99,235,0.15)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+              }}
+            >
+              <Clock size={22} color="#2563EB" />
             </div>
-
-            {/* Attribution */}
-            <p style={{ fontSize: 13, color: '#475569', marginTop: 24 }}>
-              Built in-house at a US-based outbound cold email agency · 2024
-            </p>
+            <div>
+              <span
+                style={{
+                  background: 'rgba(37,99,235,0.15)',
+                  border: '1px solid rgba(37,99,235,0.30)',
+                  color: '#93C5FD',
+                  fontSize: 12,
+                  fontWeight: 500,
+                  padding: '4px 10px',
+                  borderRadius: 100,
+                  display: 'inline-block',
+                  marginBottom: 12,
+                }}
+              >
+                Case Studies Coming Soon
+              </span>
+              <h3
+                style={{
+                  fontSize: 20,
+                  fontWeight: 600,
+                  color: '#F8FAFC',
+                  marginBottom: 12,
+                }}
+              >
+                Full project case studies are being prepared
+              </h3>
+              <p
+                style={{
+                  fontSize: 15,
+                  color: '#CBD5E1',
+                  lineHeight: 1.7,
+                  maxWidth: 560,
+                  marginBottom: 20,
+                }}
+              >
+                We believe in honest documentation of real work. Each case study will
+                include the business challenge, our discovery process, the solution
+                architecture, and the outcome achieved — with no fabricated metrics.
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 24 }}>
+                {['Websites', 'Custom Software', 'AI Automation', 'Growth Systems'].map((tag) => (
+                  <span key={tag} style={tagStyle}>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <p style={{ fontSize: 13, color: '#475569' }}>
+                Have a project in mind?{' '}
+                <a
+                  href="/contact"
+                  style={{ color: '#7EF0A2', textDecoration: 'none' }}
+                >
+                  Let&rsquo;s talk about it.
+                </a>
+              </p>
+            </div>
           </div>
         </motion.div>
+
+        <FadeUp delay={0.3}>
+          <div style={{ marginTop: 32, textAlign: 'center' }}>
+            <a
+              href="/portfolio"
+              style={{
+                fontSize: 14,
+                color: '#64748B',
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                transition: 'color 0.2s',
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = '#CBD5E1')}
+              onMouseLeave={(e) => (e.currentTarget.style.color = '#64748B')}
+            >
+              View all work
+              <ArrowRight size={14} />
+            </a>
+          </div>
+        </FadeUp>
       </div>
     </section>
   )

@@ -1,16 +1,16 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import Badge from '@/components/ui/Badge'
+import { ArrowRight } from 'lucide-react'
 import FadeUp from '@/components/animations/FadeUp'
+import Badge from '@/components/ui/Badge'
 import CalendlyButton from '@/components/ui/CalendlyButton'
 
 export default function FinalCTA() {
   return (
     <section style={{ padding: '160px 24px' }}>
-      <div style={{ maxWidth: 640, margin: '0 auto', textAlign: 'center' }}>
+      <div style={{ maxWidth: 680, margin: '0 auto', textAlign: 'center' }}>
         <FadeUp>
-          <Badge>Ready to Start</Badge>
+          <Badge>Get Started</Badge>
         </FadeUp>
 
         <FadeUp delay={0.1}>
@@ -24,8 +24,9 @@ export default function FinalCTA() {
               marginTop: 20,
             }}
           >
-            Find out what&apos;s costing
-            <br />your team the most time.
+            Let&rsquo;s build something
+            <br />
+            <span style={{ color: '#7EF0A2' }}>that lasts.</span>
           </h2>
         </FadeUp>
 
@@ -36,14 +37,26 @@ export default function FinalCTA() {
               color: '#CBD5E1',
               lineHeight: 1.75,
               marginTop: 20,
+              maxWidth: 520,
+              margin: '20px auto 0',
             }}
           >
-            Book a free 30-minute audit. We&apos;ll map every manual task in your workflow and show you exactly where AI steps in. No pitch. No obligation. Just a clear picture.
+            Book a Discovery Call — a 30-minute conversation about your business, your
+            goals, and whether AapoApp is the right fit. No sales pitch.
+            No commitment.
           </p>
         </FadeUp>
 
         <FadeUp delay={0.3}>
-          <div style={{ marginTop: 36, display: 'flex', justifyContent: 'center' }}>
+          <div
+            style={{
+              marginTop: 36,
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'center',
+              gap: 12,
+            }}
+          >
             <CalendlyButton
               className="btn-gradient cursor-none"
               style={{
@@ -55,24 +68,47 @@ export default function FinalCTA() {
                 border: 'none',
                 display: 'inline-flex',
                 alignItems: 'center',
-                transition: 'opacity 0.2s, transform 0.2s',
+                transition: 'opacity 0.2s, transform 0.15s',
               } as React.CSSProperties}
-              onMouseEnter={(e: React.MouseEvent<HTMLButtonElement>) => {
-                e.currentTarget.style.opacity = '0.92'
-                e.currentTarget.style.transform = 'scale(1.03)'
+              onMouseEnter={(e: React.MouseEvent<HTMLElement>) => {
+                (e.currentTarget as HTMLElement).style.opacity = '0.92';
+                (e.currentTarget as HTMLElement).style.transform = 'scale(1.03)'
               }}
-              onMouseLeave={(e: React.MouseEvent<HTMLButtonElement>) => {
-                e.currentTarget.style.opacity = '1'
-                e.currentTarget.style.transform = 'scale(1)'
+              onMouseLeave={(e: React.MouseEvent<HTMLElement>) => {
+                (e.currentTarget as HTMLElement).style.opacity = '1';
+                (e.currentTarget as HTMLElement).style.transform = 'scale(1)'
               }}
             >
-              Book your free audit →
+              Book a Discovery Call
             </CalendlyButton>
-          </div>
 
-          <p style={{ fontSize: 14, color: '#64748B', marginTop: 16 }}>
-            30 minutes · Free · No commitment · Responds within 24hrs
-          </p>
+            <a
+              href="/contact"
+              style={{
+                border: '1px solid rgba(255,255,255,0.15)',
+                color: '#CBD5E1',
+                padding: '16px 28px',
+                borderRadius: 10,
+                fontSize: 16,
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                transition: 'border-color 0.2s, color 0.2s',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.30)'
+                e.currentTarget.style.color = '#F8FAFC'
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.15)'
+                e.currentTarget.style.color = '#CBD5E1'
+              }}
+            >
+              Send an Enquiry
+              <ArrowRight size={16} />
+            </a>
+          </div>
         </FadeUp>
       </div>
     </section>

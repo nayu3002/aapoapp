@@ -2,7 +2,7 @@
 
 import CalendlyButton from '@/components/ui/CalendlyButton'
 
-const text = '✦  Taking on new clients — Book a free workflow audit  →'
+const text = '✦  Now accepting new projects — Book a Discovery Call  →'
 const repeated = Array(8).fill(text).join('   ·   ')
 
 export default function AnnouncementBar() {

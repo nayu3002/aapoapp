@@ -12,22 +12,78 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'AapoApp — AI Automation Agency',
+  title: {
+    default: 'AapoApp — Digital Transformation Company',
+    template: '%s — AapoApp',
+  },
   description:
-    'We build AI systems and intelligent workflows that eliminate repetitive work and help businesses run automatically. Book a free 30-minute audit.',
+    'AapoApp helps businesses establish their digital presence, streamline operations, and scale with websites, custom software, AI, and automation.',
+  keywords: [
+    'digital transformation',
+    'business websites',
+    'custom software',
+    'AI automation',
+    'web development',
+    'business automation',
+    'workflow automation',
+    'CRM setup',
+    'growth systems',
+  ],
+  authors: [{ name: 'AapoApp', url: 'https://aapoapp.com' }],
+  creator: 'AapoApp',
   openGraph: {
-    title: 'AapoApp — AI Automation Agency',
-    description: 'AI systems that run your business while you focus on growing it.',
+    title: 'AapoApp — Digital Transformation Company',
+    description:
+      'AapoApp helps businesses establish their digital presence, streamline operations, and scale with websites, custom software, AI, and automation.',
     url: 'https://aapoapp.com',
     siteName: 'AapoApp',
     type: 'website',
+    locale: 'en_US',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AapoApp — AI Automation Agency',
+    title: 'AapoApp — Digital Transformation Company',
+    description:
+      'Websites, custom software, AI and automation for growing businesses.',
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true },
+  },
   icons: { icon: '/favicon.ico' },
+  alternates: {
+    canonical: 'https://aapoapp.com',
+  },
+}
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'AapoApp',
+  url: 'https://aapoapp.com',
+  email: 'nayan@aapoapp.com',
+  description:
+    'AapoApp is a digital transformation company that helps businesses establish their digital presence, streamline operations, and scale using websites, custom software, AI, and automation.',
+  founder: {
+    '@type': 'Person',
+    name: 'Nayan Vaid',
+  },
+  sameAs: [
+    'https://www.linkedin.com/in/nayanvaid/',
+  ],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    email: 'nayan@aapoapp.com',
+    contactType: 'customer service',
+  },
+}
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'AapoApp',
+  url: 'https://aapoapp.com',
 }
 
 export default function RootLayout({
@@ -37,6 +93,16 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={inter.variable}>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
+      </head>
       <body>
         <CustomCursor />
         {children}

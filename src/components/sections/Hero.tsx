@@ -1,18 +1,14 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { staggerWord, wordReveal, fadeIn, viewportConfig } from '@/lib/animations'
+import { staggerWord, wordReveal } from '@/lib/animations'
 import CalendlyButton from '@/components/ui/CalendlyButton'
 import WorkflowViz from '@/components/animations/WorkflowViz'
 
-const headline = ['Automation', 'that', 'runs', 'your', 'business']
+const headlineA = ['Technology', 'That', 'Helps']
+const headlineB = ['Businesses', 'Grow.']
 
 export default function Hero() {
-  const scrollToProcess = (e: React.MouseEvent) => {
-    e.preventDefault()
-    document.querySelector('#process')?.scrollIntoView({ behavior: 'smooth' })
-  }
-
   return (
     <section
       style={{
@@ -35,11 +31,11 @@ export default function Hero() {
       >
         {/* LEFT COLUMN */}
         <div style={{ maxWidth: 600 }}>
-          {/* Eyebrow */}
+          {/* Eyebrow badge */}
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.45, delay: 0.2 }}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.1, ease: [0.25, 0.1, 0.25, 1] }}
           >
             <span
               style={{
@@ -50,17 +46,17 @@ export default function Hero() {
                 color: '#7EF0A2',
                 fontSize: 12,
                 fontWeight: 500,
-                letterSpacing: '0.1em',
+                letterSpacing: '0.08em',
                 padding: '6px 14px',
                 borderRadius: 100,
                 textTransform: 'uppercase',
               }}
             >
-              For businesses that move fast
+              Digital Transformation Company
             </span>
           </motion.div>
 
-          {/* Headline with staggered words */}
+          {/* Headline — line 1 */}
           <motion.h1
             variants={staggerWord}
             initial="initial"
@@ -77,30 +73,31 @@ export default function Hero() {
               gap: '0 0.25em',
             }}
           >
-            {headline.map((word, i) => (
+            {headlineA.map((word, i) => (
               <motion.span key={i} variants={wordReveal} style={{ display: 'inline-block' }}>
                 {word}
               </motion.span>
             ))}
-            {/* "business." on new line with green period */}
-            <br style={{ width: '100%', display: 'block' }} />
           </motion.h1>
 
-          {/* Business line */}
+          {/* Headline — line 2 with accent on period */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.28, ease: [0.25, 0.1, 0.25, 1] }}
+            transition={{ duration: 0.5, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
             style={{
               fontSize: 'clamp(40px, 6vw, 76px)',
               fontWeight: 600,
-              color: '#F8FAFC',
               lineHeight: 1.05,
               letterSpacing: '-0.03em',
               marginTop: 4,
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '0 0.25em',
             }}
           >
-            business<span style={{ color: '#7EF0A2' }}>.</span>
+            <span style={{ color: '#F8FAFC' }}>Businesses</span>
+            <span style={{ color: '#7EF0A2' }}>Grow.</span>
           </motion.div>
 
           {/* Subheadline */}
@@ -112,13 +109,12 @@ export default function Hero() {
               fontSize: 18,
               color: '#CBD5E1',
               lineHeight: 1.75,
-              maxWidth: 500,
-              marginTop: 24,
+              maxWidth: 520,
+              marginTop: 28,
             }}
           >
-            We build AI systems and intelligent workflows that eliminate
-            repetitive work, reduce operational costs, and help your
-            team focus on what actually matters.
+            AapoApp helps businesses establish their digital presence, streamline
+            operations, and scale with websites, custom software, AI, and automation.
           </motion.p>
 
           {/* CTA row */}
@@ -126,8 +122,9 @@ export default function Hero() {
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
-            style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 32 }}
+            style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 36 }}
           >
+            {/* Primary CTA */}
             <CalendlyButton
               className="btn-gradient cursor-none"
               style={{
@@ -139,23 +136,25 @@ export default function Hero() {
                 border: 'none',
                 display: 'inline-flex',
                 alignItems: 'center',
-                transition: 'opacity 0.2s, transform 0.2s',
+                transition: 'opacity 0.2s, transform 0.15s',
               } as React.CSSProperties}
-              onMouseEnter={(e: React.MouseEvent<HTMLButtonElement>) => {
-                e.currentTarget.style.opacity = '0.9'
-                e.currentTarget.style.transform = 'scale(1.02)'
+              onMouseEnter={(e: React.MouseEvent<HTMLElement>) => {
+                const el = e.currentTarget as HTMLElement
+                el.style.opacity = '0.9'
+                el.style.transform = 'scale(1.02)'
               }}
-              onMouseLeave={(e: React.MouseEvent<HTMLButtonElement>) => {
-                e.currentTarget.style.opacity = '1'
-                e.currentTarget.style.transform = 'scale(1)'
+              onMouseLeave={(e: React.MouseEvent<HTMLElement>) => {
+                const el = e.currentTarget as HTMLElement
+                el.style.opacity = '1'
+                el.style.transform = 'scale(1)'
               }}
             >
-              Book a free audit
+              Book a Discovery Call
             </CalendlyButton>
 
+            {/* Secondary CTA */}
             <a
-              href="#process"
-              onClick={scrollToProcess}
+              href="/portfolio"
               style={{
                 border: '1px solid rgba(255,255,255,0.15)',
                 color: '#CBD5E1',
@@ -176,22 +175,23 @@ export default function Hero() {
                 e.currentTarget.style.color = '#CBD5E1'
               }}
             >
-              See how it works
+              Explore Our Work
             </a>
           </motion.div>
 
-          {/* Trust line */}
+          {/* Subtle credibility line */}
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.45, delay: 1.0 }}
             style={{ fontSize: 13, color: '#64748B', marginTop: 20 }}
           >
-            <span style={{ color: '#7EF0A2' }}>◆</span> Free · No commitment · 30 minutes
+            <span style={{ color: '#7EF0A2' }}>◆</span>{' '}
+            Named after the Marathi word आपोआप — meaning &ldquo;automatically.&rdquo;
           </motion.p>
         </div>
 
-        {/* RIGHT COLUMN — Workflow Viz */}
+        {/* RIGHT COLUMN — Engineering workflow visual */}
         <motion.div
           initial={{ opacity: 0, x: 24 }}
           animate={{ opacity: 1, x: 0 }}
