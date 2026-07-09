@@ -1,5 +1,8 @@
 import type { Metadata } from 'next'
 import { ArrowRight, Mail, Phone, MapPin } from 'lucide-react'
+import Navigation from '@/components/sections/Navigation'
+import Footer from '@/components/sections/Footer'
+
 
 export const metadata: Metadata = {
   title: 'Contact Us — AapoApp',
@@ -16,9 +19,10 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main>
+      <Navigation />
       <section
         style={{
-          padding: '160px 24px 120px',
+          padding: '160px 5% 120px',
         }}
       >
         <div className="max-w-[1280px] mx-auto">
@@ -123,7 +127,7 @@ export default function ContactPage() {
                   style={{
                     color: '#0F172A',
                     fontWeight: 600,
-                    padding: '16px 24px',
+                    padding: '16px 5%',
                     borderRadius: 12,
                     fontSize: 16,
                     border: 'none',
@@ -146,6 +150,7 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+          <Footer />
     </main>
   )
 }

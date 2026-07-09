@@ -63,7 +63,7 @@ export default function Process() {
   const isInView = useInView(sectionRef, { once: true, margin: '-80px' })
 
   return (
-    <section id="process" style={{ padding: '120px 24px' }} ref={sectionRef}>
+    <section id="process" style={{ padding: '120px 5%' }} ref={sectionRef}>
       <div className="max-w-[1280px] mx-auto">
         <FadeUp>
           <Badge>How We Work</Badge>
@@ -123,7 +123,7 @@ export default function Process() {
                 background: '#1E293B',
                 border: '1px solid rgba(255,255,255,0.07)',
                 borderRadius: 16,
-                padding: '24px 24px 20px',
+                padding: '24px 5% 20px',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 14,

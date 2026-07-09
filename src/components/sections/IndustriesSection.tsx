@@ -58,7 +58,7 @@ const industries = [
 
 export default function IndustriesSection() {
   return (
-    <section style={{ padding: '120px 24px' }}>
+    <section style={{ padding: '120px 5%' }}>
       <div className="max-w-[1280px] mx-auto">
         <FadeUp>
           <Badge>Industries We Serve</Badge>

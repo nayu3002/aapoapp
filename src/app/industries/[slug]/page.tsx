@@ -3,6 +3,9 @@ import { services } from '@/lib/data/services'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ArrowRight, CheckCircle } from 'lucide-react'
+import Navigation from '@/components/sections/Navigation'
+import Footer from '@/components/sections/Footer'
+
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -38,8 +41,9 @@ export default async function IndustryPage({ params }: Props) {
 
   return (
     <main>
+      <Navigation />
       {/* Hero */}
-      <section style={{ padding: '160px 24px 80px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+      <section style={{ padding: '160px 5% 80px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
         <div className="max-w-[1280px] mx-auto">
           <div style={{ maxWidth: 760 }}>
             <span
@@ -100,7 +104,7 @@ export default async function IndustryPage({ params }: Props) {
       </section>
 
       {/* Overview */}
-      <section style={{ padding: '80px 24px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+      <section style={{ padding: '80px 5%', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
         <div className="max-w-[1280px] mx-auto">
           <div style={{ maxWidth: 720 }}>
             <h2 style={{ fontSize: 'clamp(24px, 3vw, 36px)', fontWeight: 600, color: '#F8FAFC', letterSpacing: '-0.02em', marginBottom: 20 }}>
@@ -116,7 +120,7 @@ export default async function IndustryPage({ params }: Props) {
       {/* Challenges & Solutions */}
       <section
         style={{
-          padding: '80px 24px',
+          padding: '80px 5%',
           background: '#1E293B',
           borderTop: '1px solid rgba(255,255,255,0.06)',
           borderBottom: '1px solid rgba(255,255,255,0.06)',
@@ -140,7 +144,7 @@ export default async function IndustryPage({ params }: Props) {
                   background: '#0F172A',
                   border: '1px solid rgba(255,255,255,0.07)',
                   borderRadius: 16,
-                  padding: 28,
+                  padding: 36,
                 }}
               >
                 <div style={{ marginBottom: 20 }}>
@@ -166,7 +170,7 @@ export default async function IndustryPage({ params }: Props) {
       </section>
 
       {/* Workflow Map */}
-      <section style={{ padding: '80px 24px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+      <section style={{ padding: '80px 5%', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
         <div className="max-w-[1280px] mx-auto">
           <h2 style={{ fontSize: 'clamp(24px, 3vw, 36px)', fontWeight: 600, color: '#F8FAFC', letterSpacing: '-0.02em', marginBottom: 16 }}>
             The ideal workflow
@@ -224,7 +228,7 @@ export default async function IndustryPage({ params }: Props) {
       </section>
 
       {/* Relevant Services */}
-      <section style={{ padding: '80px 24px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+      <section style={{ padding: '80px 5%', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
         <div className="max-w-[1280px] mx-auto">
           <h2 style={{ fontSize: 'clamp(24px, 3vw, 36px)', fontWeight: 600, color: '#F8FAFC', letterSpacing: '-0.02em', marginBottom: 40 }}>
             Services for {industry.title}
@@ -244,7 +248,7 @@ export default async function IndustryPage({ params }: Props) {
                   background: '#1E293B',
                   border: '1px solid rgba(255,255,255,0.07)',
                   borderRadius: 16,
-                  padding: '28px 24px',
+                  padding: '28px 5%',
                   textDecoration: 'none',
                   display: 'flex',
                   flexDirection: 'column',
@@ -267,7 +271,7 @@ export default async function IndustryPage({ params }: Props) {
 
       {/* FAQ */}
       {industry.faqs.length > 0 && (
-        <section style={{ padding: '80px 24px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+        <section style={{ padding: '80px 5%', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
           <div className="max-w-[1280px] mx-auto" style={{ maxWidth: 720 }}>
             <h2 style={{ fontSize: 'clamp(24px, 3vw, 36px)', fontWeight: 600, color: '#F8FAFC', letterSpacing: '-0.02em', marginBottom: 32 }}>
               Frequently asked questions
@@ -295,7 +299,7 @@ export default async function IndustryPage({ params }: Props) {
       )}
 
       {/* Final CTA */}
-      <section style={{ padding: '120px 24px', textAlign: 'center' }}>
+      <section style={{ padding: '120px 5%', textAlign: 'center' }}>
         <div style={{ maxWidth: 560, margin: '0 auto' }}>
           <h2 style={{ fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 600, color: '#F8FAFC', letterSpacing: '-0.025em', marginBottom: 16 }}>
             Ready to improve your operations?
@@ -327,6 +331,7 @@ export default async function IndustryPage({ params }: Props) {
           </a>
         </div>
       </section>
+          <Footer />
     </main>
   )
 }

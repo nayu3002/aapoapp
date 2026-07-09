@@ -1,33 +1,73 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { ArrowRight, Clock } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import FadeUp from '@/components/animations/FadeUp'
 import Badge from '@/components/ui/Badge'
 
 /**
- * FeaturedProjects — replaces Proof.tsx
+ * ExampleSystems — replaces portfolio/proof placeholder
  *
- * Per Ch.9: The portfolio is not a gallery. It is AapoApp's proof system.
- * Per Ch.1 & Ch.9: Never fabricate metrics or testimonials.
- * Projects will be populated in src/lib/data/portfolio.ts as they complete.
+ * Per brand principles: Never fabricate metrics, case studies, or client results.
+ * These are illustrative examples of systems AapoApp can design and build.
+ * Real case studies will be added to portfolio.ts as projects complete.
  */
 
-const tagStyle: React.CSSProperties = {
-  border: '1px solid rgba(255,255,255,0.08)',
-  fontSize: 12,
-  color: '#64748B',
-  padding: '4px 12px',
-  borderRadius: 100,
-  display: 'inline-block',
+const examples = [
+  {
+    category: 'AI & Automation',
+    title: 'Lead capture to CRM automation',
+    description: 'New leads from forms, ads, or email automatically flow into the CRM with the correct pipeline stage, tags, and a follow-up task assigned.',
+  },
+  {
+    category: 'Growth Systems',
+    title: 'Cold email reply management system',
+    description: 'Positive replies, objections, bounces, and out-of-office messages are classified and routed automatically — the right action happens without manual checking.',
+  },
+  {
+    category: 'AI & Automation',
+    title: 'Missed follow-up prevention workflow',
+    description: 'Leads that go quiet for a set period automatically trigger a follow-up task or message — no one falls through the cracks because someone forgot to check.',
+  },
+  {
+    category: 'AI & Automation',
+    title: 'Website enquiry to follow-up workflow',
+    description: 'Every contact form submission triggers an instant confirmation, a CRM entry, and a follow-up sequence — without any manual intervention.',
+  },
+  {
+    category: 'Growth Systems',
+    title: 'Weekly reporting dashboard',
+    description: 'A dashboard that summarises pipeline activity, outreach metrics, and team performance — built automatically from data that already exists in your tools.',
+  },
+  {
+    category: 'AI & Automation',
+    title: 'Document processing automation',
+    description: 'Invoices, contracts, or application forms are parsed, key data extracted, and routed to the right place — reducing manual data entry.',
+  },
+  {
+    category: 'Custom Software',
+    title: 'Client onboarding workflow',
+    description: 'When a contract is signed, a structured onboarding process begins — documents collected, kickoff scheduled, CRM updated, and welcome sequence triggered.',
+  },
+  {
+    category: 'Custom Software',
+    title: 'Internal operations dashboard',
+    description: 'A centralised view of tasks, deadlines, client status, and team activity — replacing the spreadsheet maze that most small teams rely on.',
+  },
+]
+
+const categoryColor: Record<string, { bg: string; text: string }> = {
+  'AI & Automation': { bg: 'rgba(37,99,235,0.12)', text: '#93C5FD' },
+  'Growth Systems':  { bg: 'rgba(126,240,162,0.1)', text: '#7EF0A2' },
+  'Custom Software': { bg: 'rgba(37,99,235,0.12)', text: '#93C5FD' },
 }
 
-export default function FeaturedProjects() {
+export default function Proof() {
   return (
-    <section id="results" style={{ padding: '120px 24px' }}>
+    <section id="results" style={{ padding: '120px 5%' }}>
       <div className="max-w-[1280px] mx-auto">
         <FadeUp>
-          <Badge>Selected Work</Badge>
+          <Badge>Example Systems</Badge>
         </FadeUp>
 
         <FadeUp delay={0.1}>
@@ -42,7 +82,7 @@ export default function FeaturedProjects() {
               maxWidth: 600,
             }}
           >
-            Projects we&rsquo;ve built for real businesses
+            Example systems AapoApp can build
           </h2>
         </FadeUp>
 
@@ -56,108 +96,94 @@ export default function FeaturedProjects() {
               maxWidth: 520,
             }}
           >
-            Every project comes with a complete case study — the business context,
-            the thinking behind our decisions, and the outcome delivered.
+            Real case studies will be added as projects complete. For now, here are examples of practical systems AapoApp designs and builds — with clear business context behind each.
           </p>
         </FadeUp>
 
-        {/* Portfolio coming soon state — honest and professional */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.6, delay: 0.15, ease: [0.25, 0.1, 0.25, 1] }}
+        <div
           style={{
-            background: '#1E293B',
-            border: '1px solid rgba(255,255,255,0.08)',
-            borderRadius: 20,
-            padding: 48,
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gap: 16,
             marginTop: 48,
           }}
         >
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'flex-start',
-              gap: 20,
-              marginBottom: 24,
-            }}
-          >
-            <div
+          {examples.map((item, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.5, delay: i * 0.06, ease: [0.25, 0.1, 0.25, 1] }}
+              whileHover={{ y: -3 }}
               style={{
-                width: 48,
-                height: 48,
-                borderRadius: 12,
-                background: 'rgba(37,99,235,0.15)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0,
+                background: '#1E293B',
+                border: '1px solid rgba(255,255,255,0.07)',
+                borderRadius: 16,
+                padding: '24px 5% 20px',
+                transition: 'border-color 0.2s, background 0.2s',
+                cursor: 'default',
+              }}
+              onMouseEnter={(e) => {
+                const el = e.currentTarget as HTMLElement
+                el.style.borderColor = 'rgba(255,255,255,0.13)'
+                el.style.background = '#263347'
+              }}
+              onMouseLeave={(e) => {
+                const el = e.currentTarget as HTMLElement
+                el.style.borderColor = 'rgba(255,255,255,0.07)'
+                el.style.background = '#1E293B'
               }}
             >
-              <Clock size={22} color="#2563EB" />
-            </div>
-            <div>
               <span
                 style={{
-                  background: 'rgba(37,99,235,0.15)',
-                  border: '1px solid rgba(37,99,235,0.30)',
-                  color: '#93C5FD',
-                  fontSize: 12,
-                  fontWeight: 500,
-                  padding: '4px 10px',
-                  borderRadius: 100,
                   display: 'inline-block',
-                  marginBottom: 12,
+                  fontSize: 11,
+                  fontWeight: 500,
+                  color: categoryColor[item.category]?.text ?? '#94A3B8',
+                  background: categoryColor[item.category]?.bg ?? 'rgba(255,255,255,0.06)',
+                  padding: '3px 10px',
+                  borderRadius: 100,
+                  marginBottom: 14,
+                  letterSpacing: '0.03em',
                 }}
               >
-                Case Studies Coming Soon
+                {item.category}
               </span>
               <h3
                 style={{
-                  fontSize: 20,
+                  fontSize: 16,
                   fontWeight: 600,
                   color: '#F8FAFC',
-                  marginBottom: 12,
+                  marginBottom: 10,
+                  lineHeight: 1.35,
                 }}
               >
-                Full project case studies are being prepared
+                {item.title}
               </h3>
-              <p
-                style={{
-                  fontSize: 15,
-                  color: '#CBD5E1',
-                  lineHeight: 1.7,
-                  maxWidth: 560,
-                  marginBottom: 20,
-                }}
-              >
-                We believe in honest documentation of real work. Each case study will
-                include the business challenge, our discovery process, the solution
-                architecture, and the outcome achieved — with no fabricated metrics.
+              <p style={{ fontSize: 13, color: '#64748B', lineHeight: 1.7 }}>
+                {item.description}
               </p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 24 }}>
-                {['Websites', 'Custom Software', 'AI Automation', 'Growth Systems'].map((tag) => (
-                  <span key={tag} style={tagStyle}>
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <p style={{ fontSize: 13, color: '#475569' }}>
-                Have a project in mind?{' '}
-                <a
-                  href="/contact"
-                  style={{ color: '#7EF0A2', textDecoration: 'none' }}
-                >
-                  Let&rsquo;s talk about it.
-                </a>
-              </p>
-            </div>
-          </div>
-        </motion.div>
+            </motion.div>
+          ))}
+        </div>
+
+        <FadeUp delay={0.2}>
+          <p
+            style={{
+              fontSize: 12,
+              color: '#334155',
+              fontStyle: 'italic',
+              marginTop: 28,
+              textAlign: 'center',
+            }}
+          >
+            These are illustrative examples — not completed client case studies.
+          </p>
+        </FadeUp>
 
         <FadeUp delay={0.3}>
-          <div style={{ marginTop: 32, textAlign: 'center' }}>
+          <div style={{ marginTop: 16, textAlign: 'center' }}>
             <a
               href="/portfolio"
               style={{
@@ -172,7 +198,7 @@ export default function FeaturedProjects() {
               onMouseEnter={(e) => (e.currentTarget.style.color = '#CBD5E1')}
               onMouseLeave={(e) => (e.currentTarget.style.color = '#64748B')}
             >
-              View all work
+              View portfolio page
               <ArrowRight size={14} />
             </a>
           </div>

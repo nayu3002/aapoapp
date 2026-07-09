@@ -8,55 +8,58 @@ import CalendlyButton from '@/components/ui/CalendlyButton'
 /* ─── Data ─── */
 const serviceColumns = [
   {
-    icon: <Globe size={16} color="#2563EB" />,
-    iconBg: 'rgba(37,99,235,0.15)',
-    label: 'Websites',
-    href: '/services/websites',
-    items: [
-      { label: 'Business Websites',    href: '/services/websites' },
-      { label: 'Corporate Websites',   href: '/services/websites' },
-      { label: 'Landing Pages',        href: '/services/websites' },
-      { label: 'E-commerce',           href: '/services/websites' },
-      { label: 'Web Applications',     href: '/services/websites' },
-    ],
-  },
-  {
-    icon: <Code size={16} color="#7EF0A2" />,
+    icon: <Zap size={16} color="#7EF0A2" />,
     iconBg: 'rgba(126,240,162,0.12)',
-    label: 'Custom Software',
-    href: '/services/custom-software',
-    items: [
-      { label: 'Dashboards',           href: '/services/custom-software' },
-      { label: 'Client Portals',       href: '/services/custom-software' },
-      { label: 'Admin Panels',         href: '/services/custom-software' },
-      { label: 'Internal Tools',       href: '/services/custom-software' },
-      { label: 'Business Systems',     href: '/services/custom-software' },
-    ],
-  },
-  {
-    icon: <Zap size={16} color="#2563EB" />,
-    iconBg: 'rgba(37,99,235,0.15)',
     label: 'AI & Automation',
     href: '/services/ai-automation',
     items: [
-      { label: 'n8n Automation',       href: '/services/ai-automation' },
-      { label: 'AI Agents',            href: '/services/ai-automation' },
-      { label: 'WhatsApp Automation',  href: '/services/ai-automation' },
-      { label: 'CRM Automation',       href: '/services/ai-automation' },
-      { label: 'Workflow Automation',  href: '/services/ai-automation' },
+      { label: 'n8n Automation',        href: '/services/ai-automation' },
+      { label: 'Make Automation',        href: '/services/ai-automation' },
+      { label: 'AI Agents',             href: '/services/ai-automation' },
+      { label: 'CRM Automation',        href: '/services/ai-automation' },
+      { label: 'Workflow Automation',   href: '/services/ai-automation' },
+      { label: 'Document Processing',   href: '/services/ai-automation' },
+      { label: 'Reporting Automation',  href: '/services/ai-automation' },
     ],
   },
   {
-    icon: <TrendingUp size={16} color="#7EF0A2" />,
-    iconBg: 'rgba(126,240,162,0.12)',
+    icon: <TrendingUp size={16} color="#2563EB" />,
+    iconBg: 'rgba(37,99,235,0.15)',
     label: 'Growth Systems',
     href: '/services/growth-systems',
     items: [
-      { label: 'Cold Email Setup',     href: '/services/growth-systems' },
-      { label: 'CRM Setup',            href: '/services/growth-systems' },
-      { label: 'Lead Capture',         href: '/services/growth-systems' },
-      { label: 'Follow-up Automation', href: '/services/growth-systems' },
-      { label: 'Analytics Dashboards', href: '/services/growth-systems' },
+      { label: 'Cold Email Growth System', href: '/services/cold-email-growth-system' },
+      { label: 'Cold Email Infrastructure', href: '/services/growth-systems' },
+      { label: 'CRM Setup',             href: '/services/growth-systems' },
+      { label: 'Lead Capture',          href: '/services/growth-systems' },
+      { label: 'Follow-up Automation',  href: '/services/growth-systems' },
+      { label: 'Analytics Dashboards',  href: '/services/growth-systems' },
+    ],
+  },
+  {
+    icon: <Globe size={16} color="#7EF0A2" />,
+    iconBg: 'rgba(126,240,162,0.12)',
+    label: 'Websites',
+    href: '/services/websites',
+    items: [
+      { label: 'Business Websites',     href: '/services/websites' },
+      { label: 'Landing Pages',         href: '/services/websites' },
+      { label: 'Service Pages',         href: '/services/websites' },
+      { label: 'Corporate Websites',    href: '/services/websites' },
+      { label: 'E-commerce',            href: '/services/websites' },
+    ],
+  },
+  {
+    icon: <Code size={16} color="#2563EB" />,
+    iconBg: 'rgba(37,99,235,0.15)',
+    label: 'Custom Software',
+    href: '/services/custom-software',
+    items: [
+      { label: 'Dashboards',            href: '/services/custom-software' },
+      { label: 'Client Portals',        href: '/services/custom-software' },
+      { label: 'Admin Panels',          href: '/services/custom-software' },
+      { label: 'Internal Tools',        href: '/services/custom-software' },
+      { label: 'Business Systems',      href: '/services/custom-software' },
     ],
   },
 ]
@@ -130,10 +133,12 @@ export default function Navigation() {
           WebkitBackdropFilter: scrolled ? 'blur(12px)' : 'none',
           backgroundColor: scrolled ? 'rgba(15,23,42,0.88)' : 'transparent',
           borderBottom: scrolled ? '1px solid rgba(255,255,255,0.06)' : '1px solid transparent',
+          paddingLeft: '5%',
+          paddingRight: '5%',
         }}
       >
         <nav
-          className="max-w-[1280px] mx-auto px-6 h-16 flex items-center justify-between"
+          className="max-w-[1280px] mx-auto h-16 flex items-center justify-between"
           ref={megaRef}
         >
           {/* Logo */}
@@ -202,7 +207,7 @@ export default function Navigation() {
                 alignItems: 'center',
               } as React.CSSProperties}
             >
-              Book a Discovery Call
+              Book an Automation Audit
             </CalendlyButton>
           </div>
 
@@ -236,10 +241,12 @@ export default function Navigation() {
                 background: 'rgba(15,23,42,0.96)',
                 borderBottom: '1px solid rgba(255,255,255,0.08)',
                 borderTop: '1px solid rgba(255,255,255,0.06)',
+                paddingLeft: '5%',
+                paddingRight: '5%',
               }}
             >
               <div
-                className="max-w-[1280px] mx-auto px-6 py-8"
+                className="max-w-[1280px] mx-auto py-8"
                 style={{
                   display: 'grid',
                   gridTemplateColumns: 'repeat(4, 1fr)',
@@ -327,7 +334,7 @@ export default function Navigation() {
                 WebkitBackdropFilter: 'blur(20px)',
                 background: 'rgba(15,23,42,0.98)',
                 borderLeft: '1px solid rgba(255,255,255,0.07)',
-                padding: '80px 24px 40px',
+                padding: '80px 5% 40px',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 0,
@@ -446,7 +453,7 @@ export default function Navigation() {
                 className="cursor-none btn-gradient mt-8"
                 style={{
                   color: '#0F172A',
-                  padding: '14px 24px',
+                  padding: '14px 5%',
                   borderRadius: 10,
                   fontSize: 15,
                   fontWeight: 600,
@@ -456,7 +463,7 @@ export default function Navigation() {
                   width: '100%',
                 } as React.CSSProperties}
               >
-                Book a Discovery Call
+                Book an Automation Audit
               </CalendlyButton>
             </motion.div>
           </>

@@ -45,7 +45,7 @@ const reasons = [
 
 export default function Credibility() {
   return (
-    <section style={{ padding: '120px 24px' }}>
+    <section style={{ padding: '120px 5%' }}>
       <div className="max-w-[1280px] mx-auto">
         <FadeUp>
           <Badge>Why AapoApp</Badge>
@@ -102,7 +102,7 @@ export default function Credibility() {
                 background: '#1E293B',
                 border: '1px solid rgba(255,255,255,0.07)',
                 borderRadius: 16,
-                padding: 28,
+                padding: 36,
                 transition: 'border-color 0.2s ease, background 0.2s ease',
                 cursor: 'default',
               }}

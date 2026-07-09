@@ -2,6 +2,9 @@ import { getServiceBySlug, services } from '@/lib/data/services'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ArrowRight, CheckCircle } from 'lucide-react'
+import Navigation from '@/components/sections/Navigation'
+import Footer from '@/components/sections/Footer'
+
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -52,8 +55,9 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <main>
+      <Navigation />
       {/* Hero */}
-      <section style={{ padding: '160px 24px 80px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+      <section style={{ padding: '160px 5% 80px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
         <div className="max-w-[1280px] mx-auto">
           <div style={{ maxWidth: 760 }}>
             <span style={{ fontSize: 32, marginBottom: 16, display: 'block' }}>
@@ -117,7 +121,7 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       {/* Problems */}
-      <section style={{ padding: '80px 24px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+      <section style={{ padding: '80px 5%', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
         <div className="max-w-[1280px] mx-auto">
           <h2 style={{ fontSize: 'clamp(24px, 3vw, 36px)', fontWeight: 600, color: '#F8FAFC', letterSpacing: '-0.02em', marginBottom: 36 }}>
             Common challenges this solves
@@ -136,7 +140,7 @@ export default async function ServicePage({ params }: Props) {
                   background: '#1E293B',
                   border: '1px solid rgba(255,255,255,0.07)',
                   borderRadius: 14,
-                  padding: '20px 22px',
+                  padding: 32,
                   fontSize: 15,
                   color: '#CBD5E1',
                   lineHeight: 1.6,
@@ -153,7 +157,7 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       {/* Benefits */}
-      <section style={{ padding: '80px 24px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+      <section style={{ padding: '80px 5%', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
         <div className="max-w-[1280px] mx-auto">
           <h2 style={{ fontSize: 'clamp(24px, 3vw, 36px)', fontWeight: 600, color: '#F8FAFC', letterSpacing: '-0.02em', marginBottom: 36 }}>
             What you get
@@ -172,7 +176,7 @@ export default async function ServicePage({ params }: Props) {
                   background: '#1E293B',
                   border: '1px solid rgba(255,255,255,0.07)',
                   borderRadius: 16,
-                  padding: 28,
+                  padding: 36,
                 }}
               >
                 <h3 style={{ fontSize: 16, fontWeight: 600, color: '#F8FAFC', marginBottom: 10 }}>
@@ -190,7 +194,7 @@ export default async function ServicePage({ params }: Props) {
       {/* Deliverables */}
       <section
         style={{
-          padding: '80px 24px',
+          padding: '80px 5%',
           background: '#1E293B',
           borderTop: '1px solid rgba(255,255,255,0.06)',
           borderBottom: '1px solid rgba(255,255,255,0.06)',
@@ -237,7 +241,7 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       {/* Offerings / sub-services */}
-      <section style={{ padding: '80px 24px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+      <section style={{ padding: '80px 5%', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
         <div className="max-w-[1280px] mx-auto">
           <h2 style={{ fontSize: 'clamp(24px, 3vw, 36px)', fontWeight: 600, color: '#F8FAFC', letterSpacing: '-0.02em', marginBottom: 20 }}>
             Within this service
@@ -251,7 +255,7 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       {/* FAQ */}
-      <section style={{ padding: '80px 24px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+      <section style={{ padding: '80px 5%', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
         <div className="max-w-[1280px] mx-auto" style={{ maxWidth: 720 }}>
           <h2 style={{ fontSize: 'clamp(24px, 3vw, 36px)', fontWeight: 600, color: '#F8FAFC', letterSpacing: '-0.02em', marginBottom: 32 }}>
             Frequently asked questions
@@ -279,7 +283,7 @@ export default async function ServicePage({ params }: Props) {
 
       {/* Related services */}
       {relatedServices.length > 0 && (
-        <section style={{ padding: '80px 24px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+        <section style={{ padding: '80px 5%', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
           <div className="max-w-[1280px] mx-auto">
             <h2 style={{ fontSize: 22, fontWeight: 600, color: '#F8FAFC', marginBottom: 24 }}>
               Related services
@@ -299,7 +303,7 @@ export default async function ServicePage({ params }: Props) {
                     background: '#1E293B',
                     border: '1px solid rgba(255,255,255,0.07)',
                     borderRadius: 14,
-                    padding: '20px 22px',
+                    padding: 32,
                     textDecoration: 'none',
                     display: 'flex',
                     alignItems: 'center',
@@ -321,7 +325,7 @@ export default async function ServicePage({ params }: Props) {
       )}
 
       {/* Final CTA */}
-      <section style={{ padding: '120px 24px', textAlign: 'center' }}>
+      <section style={{ padding: '120px 5%', textAlign: 'center' }}>
         <div style={{ maxWidth: 560, margin: '0 auto' }}>
           <h2 style={{ fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 600, color: '#F8FAFC', letterSpacing: '-0.025em', marginBottom: 16 }}>
             Ready to discuss your project?
@@ -353,6 +357,7 @@ export default async function ServicePage({ params }: Props) {
           </a>
         </div>
       </section>
+          <Footer />
     </main>
   )
 }

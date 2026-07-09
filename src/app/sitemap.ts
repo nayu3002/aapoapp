@@ -22,6 +22,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === '' ? 1 : 0.8,
   }))
 
+  // Dedicated landing pages (not part of dynamic service routes)
+  const landingRoutes = [
+    {
+      url: `${baseUrl}/services/cold-email-growth-system`,
+      lastModified: new Date().toISOString(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    },
+  ]
+
   // Dynamic Service pages
   const serviceRoutes = services.map((service) => ({
     url: `${baseUrl}/services/${service.slug}`,
@@ -46,5 +56,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }))
 
-  return [...routes, ...serviceRoutes, ...industryRoutes, ...portfolioRoutes]
+  return [...routes, ...landingRoutes, ...serviceRoutes, ...industryRoutes, ...portfolioRoutes]
 }

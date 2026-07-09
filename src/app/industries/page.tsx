@@ -1,6 +1,9 @@
 import { industries } from '@/lib/data/industries'
 import type { Metadata } from 'next'
 import { ArrowRight } from 'lucide-react'
+import Navigation from '@/components/sections/Navigation'
+import Footer from '@/components/sections/Footer'
+
 
 export const metadata: Metadata = {
   title: 'Industries We Serve — Technology Solutions for Businesses',
@@ -30,10 +33,11 @@ const emojiMap: Record<string, string> = {
 export default function IndustriesPage() {
   return (
     <main>
+      <Navigation />
       {/* Hero */}
       <section
         style={{
-          padding: '160px 24px 80px',
+          padding: '160px 5% 80px',
           borderBottom: '1px solid rgba(255,255,255,0.06)',
         }}
       >
@@ -83,7 +87,7 @@ export default function IndustriesPage() {
       </section>
 
       {/* Industries grid */}
-      <section style={{ padding: '80px 24px 120px' }}>
+      <section style={{ padding: '80px 5% 120px' }}>
         <div
           className="max-w-[1280px] mx-auto"
           style={{
@@ -171,6 +175,7 @@ export default function IndustriesPage() {
           ))}
         </div>
       </section>
+          <Footer />
     </main>
   )
 }

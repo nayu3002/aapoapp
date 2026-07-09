@@ -1,5 +1,8 @@
 import type { Metadata } from 'next'
 import { ArrowRight, CheckCircle } from 'lucide-react'
+import Navigation from '@/components/sections/Navigation'
+import Footer from '@/components/sections/Footer'
+
 
 export const metadata: Metadata = {
   title: 'About AapoApp — Digital Transformation Company',
@@ -16,10 +19,11 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main>
+      <Navigation />
       {/* Hero */}
       <section
         style={{
-          padding: '160px 24px 80px',
+          padding: '160px 5% 80px',
           borderBottom: '1px solid rgba(255,255,255,0.06)',
         }}
       >
@@ -69,7 +73,7 @@ export default function AboutPage() {
       </section>
 
       {/* The Story & Name */}
-      <section style={{ padding: '80px 24px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+      <section style={{ padding: '80px 5%', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
         <div className="max-w-[1280px] mx-auto">
           <div
             style={{
@@ -152,7 +156,7 @@ export default function AboutPage() {
       </section>
 
       {/* How We Operate */}
-      <section style={{ padding: '80px 24px', background: '#0F172A' }}>
+      <section style={{ padding: '80px 5%', background: '#0F172A' }}>
         <div className="max-w-[1280px] mx-auto">
           <h2 style={{ fontSize: 'clamp(24px, 3vw, 36px)', fontWeight: 600, color: '#F8FAFC', letterSpacing: '-0.02em', marginBottom: 40, textAlign: 'center' }}>
             How we operate
@@ -191,6 +195,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+          <Footer />
     </main>
   )
 }

@@ -1,6 +1,9 @@
 import { getFeaturedProjects, portfolioProjects } from '@/lib/data/portfolio'
 import type { Metadata } from 'next'
 import { ArrowRight, Clock } from 'lucide-react'
+import Navigation from '@/components/sections/Navigation'
+import Footer from '@/components/sections/Footer'
+
 
 export const metadata: Metadata = {
   title: 'Selected Work & Case Studies — AapoApp',
@@ -19,10 +22,11 @@ export default function PortfolioPage() {
 
   return (
     <main>
+      <Navigation />
       {/* Hero */}
       <section
         style={{
-          padding: '160px 24px 80px',
+          padding: '160px 5% 80px',
           borderBottom: '1px solid rgba(255,255,255,0.06)',
         }}
       >
@@ -72,7 +76,7 @@ export default function PortfolioPage() {
       </section>
 
       {/* Projects Grid or Coming Soon State */}
-      <section style={{ padding: '80px 24px 120px' }}>
+      <section style={{ padding: '80px 5% 120px' }}>
         <div className="max-w-[1280px] mx-auto">
           {projects.length === 0 ? (
             <div
@@ -194,6 +198,7 @@ export default function PortfolioPage() {
           )}
         </div>
       </section>
+          <Footer />
     </main>
   )
 }

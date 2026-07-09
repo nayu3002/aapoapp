@@ -9,7 +9,7 @@ export default function NotFound() {
       <main>
         <section
           style={{
-            padding: '160px 24px 120px',
+            padding: '160px 5% 120px',
             minHeight: '70vh',
             display: 'flex',
             alignItems: 'center',

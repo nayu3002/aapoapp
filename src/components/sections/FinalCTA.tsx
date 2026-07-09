@@ -7,7 +7,7 @@ import CalendlyButton from '@/components/ui/CalendlyButton'
 
 export default function FinalCTA() {
   return (
-    <section style={{ padding: '160px 24px' }}>
+    <section style={{ padding: '160px 5%' }}>
       <div style={{ maxWidth: 680, margin: '0 auto', textAlign: 'center' }}>
         <FadeUp>
           <Badge>Get Started</Badge>
@@ -41,9 +41,7 @@ export default function FinalCTA() {
               margin: '20px auto 0',
             }}
           >
-            Book a Discovery Call — a 30-minute conversation about your business, your
-            goals, and whether AapoApp is the right fit. No sales pitch.
-            No commitment.
+            Book an Automation Audit — a 30-minute conversation about your workflows, what is slowing your business down, and whether AapoApp is the right fit. Free, no obligation.
           </p>
         </FadeUp>
 
@@ -79,7 +77,7 @@ export default function FinalCTA() {
                 (e.currentTarget as HTMLElement).style.transform = 'scale(1)'
               }}
             >
-              Book a Discovery Call
+              Book an Automation Audit
             </CalendlyButton>
 
             <a

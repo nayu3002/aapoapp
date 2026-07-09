@@ -45,7 +45,7 @@ export default function BusinessJourney() {
   return (
     <section
       style={{
-        padding: '120px 24px',
+        padding: '120px 5%',
         background: '#1E293B',
         borderTop: '1px solid rgba(255,255,255,0.06)',
         borderBottom: '1px solid rgba(255,255,255,0.06)',

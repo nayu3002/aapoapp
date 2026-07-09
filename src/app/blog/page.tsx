@@ -1,5 +1,8 @@
 import type { Metadata } from 'next'
 import { ArrowRight, BookOpen } from 'lucide-react'
+import Navigation from '@/components/sections/Navigation'
+import Footer from '@/components/sections/Footer'
+
 
 export const metadata: Metadata = {
   title: 'Blog — AapoApp',
@@ -10,9 +13,10 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   return (
     <main>
+      <Navigation />
       <section
         style={{
-          padding: '160px 24px 120px',
+          padding: '160px 5% 120px',
         }}
       >
         <div className="max-w-[1280px] mx-auto text-center">
@@ -124,6 +128,7 @@ export default function BlogPage() {
           </div>
         </div>
       </section>
+          <Footer />
     </main>
   )
 }

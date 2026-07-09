@@ -13,28 +13,31 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: 'AapoApp — Digital Transformation Company',
+    default: 'AapoApp — AI Automation Systems for Growing Businesses',
     template: '%s — AapoApp',
   },
   description:
-    'AapoApp helps businesses establish their digital presence, streamline operations, and scale with websites, custom software, AI, and automation.',
+    'AapoApp builds AI automation systems, growth systems, websites, and custom software for businesses that want fewer manual tasks, faster follow-up, and better operational visibility.',
   keywords: [
-    'digital transformation',
-    'business websites',
-    'custom software',
-    'AI automation',
-    'web development',
+    'AI automation systems',
     'business automation',
     'workflow automation',
-    'CRM setup',
+    'n8n automation',
+    'Make automation',
+    'CRM automation',
+    'lead follow-up automation',
+    'cold email automation',
     'growth systems',
+    'B2B outbound system',
+    'business websites',
+    'custom software',
   ],
   authors: [{ name: 'AapoApp', url: 'https://aapoapp.com' }],
   creator: 'AapoApp',
   openGraph: {
-    title: 'AapoApp — Digital Transformation Company',
+    title: 'AapoApp — AI Automation Systems for Growing Businesses',
     description:
-      'AapoApp helps businesses establish their digital presence, streamline operations, and scale with websites, custom software, AI, and automation.',
+      'AapoApp builds AI automation systems, growth systems, websites, and custom software for businesses that want fewer manual tasks, faster follow-up, and better operational visibility.',
     url: 'https://aapoapp.com',
     siteName: 'AapoApp',
     type: 'website',
@@ -42,9 +45,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AapoApp — Digital Transformation Company',
+    title: 'AapoApp — AI Automation Systems for Growing Businesses',
     description:
-      'Websites, custom software, AI and automation for growing businesses.',
+      'Practical AI automation, growth systems, websites, and custom software for businesses that want to reduce manual work and improve follow-up.',
   },
   robots: {
     index: true,
@@ -64,7 +67,7 @@ const organizationSchema = {
   url: 'https://aapoapp.com',
   email: 'nayan@aapoapp.com',
   description:
-    'AapoApp is a digital transformation company that helps businesses establish their digital presence, streamline operations, and scale using websites, custom software, AI, and automation.',
+    'AapoApp builds practical AI automation systems, growth systems, websites, and custom software for businesses that want to reduce manual work, improve follow-up, and scale with reliable technology.',
   founder: {
     '@type': 'Person',
     name: 'Nayan Vaid',

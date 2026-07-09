@@ -5,8 +5,7 @@ import { staggerWord, wordReveal } from '@/lib/animations'
 import CalendlyButton from '@/components/ui/CalendlyButton'
 import WorkflowViz from '@/components/animations/WorkflowViz'
 
-const headlineA = ['Technology', 'That', 'Helps']
-const headlineB = ['Businesses', 'Grow.']
+const headlineA = ['AI', 'Automation', 'Systems']
 
 export default function Hero() {
   return (
@@ -52,11 +51,11 @@ export default function Hero() {
                 textTransform: 'uppercase',
               }}
             >
-              Digital Transformation Company
+              AI Automation for Growing Businesses
             </span>
           </motion.div>
 
-          {/* Headline — line 1 */}
+          {/* Headline — line 1 (word-by-word animation) */}
           <motion.h1
             variants={staggerWord}
             initial="initial"
@@ -80,7 +79,7 @@ export default function Hero() {
             ))}
           </motion.h1>
 
-          {/* Headline — line 2 with accent on period */}
+          {/* Headline — line 2 with accent */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -96,8 +95,8 @@ export default function Hero() {
               gap: '0 0.25em',
             }}
           >
-            <span style={{ color: '#F8FAFC' }}>Businesses</span>
-            <span style={{ color: '#7EF0A2' }}>Grow.</span>
+            <span style={{ color: '#F8FAFC' }}>That Remove</span>{' '}
+            <span style={{ color: '#7EF0A2' }}>Repetitive Work.</span>
           </motion.div>
 
           {/* Subheadline */}
@@ -113,8 +112,7 @@ export default function Hero() {
               marginTop: 28,
             }}
           >
-            AapoApp helps businesses establish their digital presence, streamline
-            operations, and scale with websites, custom software, AI, and automation.
+            AapoApp builds practical AI automation systems that connect your tools, reduce manual tasks, improve follow-up, and help your business run more efficiently.
           </motion.p>
 
           {/* CTA row */}
@@ -149,12 +147,12 @@ export default function Hero() {
                 el.style.transform = 'scale(1)'
               }}
             >
-              Book a Discovery Call
+              Book an Automation Audit
             </CalendlyButton>
 
-            {/* Secondary CTA */}
+            {/* Secondary CTA — scrolls to What We Automate */}
             <a
-              href="/portfolio"
+              href="#what-we-automate"
               style={{
                 border: '1px solid rgba(255,255,255,0.15)',
                 color: '#CBD5E1',
@@ -175,11 +173,11 @@ export default function Hero() {
                 e.currentTarget.style.color = '#CBD5E1'
               }}
             >
-              Explore Our Work
+              See What We Automate
             </a>
           </motion.div>
 
-          {/* Subtle credibility line */}
+          {/* Credibility line */}
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

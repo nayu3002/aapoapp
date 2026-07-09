@@ -30,7 +30,7 @@ const problems = [
 
 export default function Problems() {
   return (
-    <section id="pain" style={{ padding: '140px 24px' }}>
+    <section id="pain" style={{ padding: '140px 5%' }}>
       <div className="max-w-[1280px] mx-auto">
         <FadeUp>
           <Badge>The Problem</Badge>
@@ -79,7 +79,7 @@ export default function Problems() {
                 background: '#1E293B',
                 border: '1px solid rgba(255,255,255,0.07)',
                 borderRadius: 16,
-                padding: 28,
+                padding: 36,
                 transition: 'border-color 0.2s ease, background 0.2s ease',
                 cursor: 'default',
               }}
