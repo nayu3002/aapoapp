@@ -26,6 +26,7 @@ export interface Industry {
   faqs: IndustryFaq[]
   primaryKeyword: string
   metaDescription: string
+  nichePages?: { title: string; url: string }[]
 }
 
 export const industries: Industry[] = [
@@ -411,6 +412,9 @@ export const industries: Industry[] = [
     primaryKeyword: 'client portal and automation for agencies',
     metaDescription:
       'AapoApp builds internal tools, client portals, and automation systems for agencies to improve project delivery and client communication.',
+    nichePages: [
+      { title: 'AI Automation for Agencies', url: '/industries/agencies/automation' }
+    ]
   },
   {
     slug: 'startups',

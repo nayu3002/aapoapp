@@ -28,6 +28,7 @@ export interface Service {
   relatedSlugs: string[]
   primaryKeyword: string
   metaDescription: string
+  nichePages?: { title: string; url: string }[]
 }
 
 export const services: Service[] = [
@@ -125,6 +126,9 @@ export const services: Service[] = [
     primaryKeyword: 'AI automation systems for businesses',
     metaDescription:
       'AapoApp builds practical AI automation systems — n8n, Make, AI agents, CRM automation, and workflow automation — to reduce manual work and help businesses operate more efficiently.',
+    nichePages: [
+      { title: 'AI Automation for Agencies', url: '/industries/agencies/automation' }
+    ]
   },
 
   // ─── 2. Growth Systems (SECONDARY) ─────────────────────────────────────────

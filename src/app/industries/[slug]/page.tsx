@@ -269,6 +269,47 @@ export default async function IndustryPage({ params }: Props) {
         </div>
       </section>
 
+      {/* Niche Pages */}
+      {industry.nichePages && industry.nichePages.length > 0 && (
+        <section style={{ padding: '80px 5%', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+          <div className="max-w-[1280px] mx-auto">
+            <h2 style={{ fontSize: 'clamp(24px, 3vw, 36px)', fontWeight: 600, color: '#F8FAFC', letterSpacing: '-0.02em', marginBottom: 40 }}>
+              Specific Solutions
+            </h2>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                gap: 20,
+              }}
+            >
+              {industry.nichePages.map((niche, i) => (
+                <a
+                  key={i}
+                  href={niche.url}
+                  className="hover:border-white/30 transition-colors"
+                  style={{
+                    background: '#0F172A',
+                    border: '1px solid rgba(255,255,255,0.07)',
+                    borderRadius: 16,
+                    padding: '24px 32px',
+                    textDecoration: 'none',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                  }}
+                >
+                  <h3 style={{ fontSize: 18, fontWeight: 600, color: '#F8FAFC' }}>
+                    {niche.title}
+                  </h3>
+                  <ArrowRight size={18} color="#7EF0A2" />
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* FAQ */}
       {industry.faqs.length > 0 && (
         <section style={{ padding: '80px 5%', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>

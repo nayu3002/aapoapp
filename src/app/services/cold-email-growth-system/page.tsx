@@ -230,7 +230,7 @@ export default function ColdEmailGrowthSystemPage() {
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
             <CalendlyButton
-              className="btn-gradient cursor-none"
+              className="btn-gradient cursor-none hover:opacity-90"
               style={{
                 color: '#0F172A',
                 fontWeight: 600,
@@ -243,12 +243,6 @@ export default function ColdEmailGrowthSystemPage() {
                 gap: 8,
                 transition: 'opacity 0.2s',
               } as React.CSSProperties}
-              onMouseEnter={(e: React.MouseEvent<HTMLElement>) => {
-                (e.currentTarget as HTMLElement).style.opacity = '0.9'
-              }}
-              onMouseLeave={(e: React.MouseEvent<HTMLElement>) => {
-                (e.currentTarget as HTMLElement).style.opacity = '1'
-              }}
             >
               Book an Automation Audit
               <ArrowRight size={16} />
@@ -256,6 +250,7 @@ export default function ColdEmailGrowthSystemPage() {
 
             <a
               href="#what-is-included"
+              className="hover:border-white/30 hover:text-[#F8FAFC]"
               style={{
                 border: '1px solid rgba(255,255,255,0.15)',
                 color: '#CBD5E1',
@@ -267,14 +262,6 @@ export default function ColdEmailGrowthSystemPage() {
                 alignItems: 'center',
                 gap: 6,
                 transition: 'border-color 0.2s, color 0.2s',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.30)'
-                e.currentTarget.style.color = '#F8FAFC'
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.15)'
-                e.currentTarget.style.color = '#CBD5E1'
               }}
             >
               See What&rsquo;s Included
@@ -892,7 +879,7 @@ export default function ColdEmailGrowthSystemPage() {
             }}
           >
             <CalendlyButton
-              className="btn-gradient cursor-none"
+              className="btn-gradient cursor-none hover:opacity-90 hover:scale-105"
               style={{
                 color: '#0F172A',
                 fontWeight: 600,
@@ -905,14 +892,6 @@ export default function ColdEmailGrowthSystemPage() {
                 gap: 8,
                 transition: 'opacity 0.2s, transform 0.15s',
               } as React.CSSProperties}
-              onMouseEnter={(e: React.MouseEvent<HTMLElement>) => {
-                (e.currentTarget as HTMLElement).style.opacity = '0.92'
-                ;(e.currentTarget as HTMLElement).style.transform = 'scale(1.03)'
-              }}
-              onMouseLeave={(e: React.MouseEvent<HTMLElement>) => {
-                (e.currentTarget as HTMLElement).style.opacity = '1'
-                ;(e.currentTarget as HTMLElement).style.transform = 'scale(1)'
-              }}
             >
               Book an Automation Audit
               <ArrowRight size={16} />
@@ -920,6 +899,7 @@ export default function ColdEmailGrowthSystemPage() {
 
             <a
               href="/contact"
+              className="hover:border-white/30 hover:text-[#F8FAFC]"
               style={{
                 border: '1px solid rgba(255,255,255,0.15)',
                 color: '#CBD5E1',
@@ -931,14 +911,6 @@ export default function ColdEmailGrowthSystemPage() {
                 alignItems: 'center',
                 gap: 6,
                 transition: 'border-color 0.2s, color 0.2s',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.30)'
-                e.currentTarget.style.color = '#F8FAFC'
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.15)'
-                e.currentTarget.style.color = '#CBD5E1'
               }}
             >
               Contact AapoApp
